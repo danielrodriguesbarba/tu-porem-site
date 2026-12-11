@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tu, porém | Pregações completas</title>
+<meta name="claude:search" content="Página de link na bio de um perfil de cortes de pregação reformada. Mostra a pregação do dia em destaque e a lista de pregações completas com link para o YouTube, ordenadas pela data dos cortes, com busca. Visual de céu noturno que vai até um sol nascendo no rodapé.">
+<meta name="description" content="Cortes de pregação reformada. Aqui está a pregação completa de cada corte do @tuporem.cortes.">
+<meta property="og:title" content="Tu, porém | Pregações completas">
+<meta property="og:description" content="Viu um corte no Instagram ou no YouTube? A pregação completa está aqui.">
+<meta name="theme-color" content="#0F1318">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+/* Plano: a página é um céu da noite ao amanhecer. Noite no topo, Tinta e Vitral no meio,
+   horizonte com o sol nascendo no rodapé. Um único gesto ousado; o resto é sóbrio e tipográfico. */
+:root{--noite:#0F1318;--vitral:#2F5D8A;--tinta:#1E3A5F;--pedra:#E8E2D6;--giz:#F3F4F1;--chama:#F0B04A;
+--suave:rgba(232,226,214,.68);--fio:rgba(232,226,214,.16);--serif:Newsreader,Georgia,serif;--sans:Archivo,system-ui,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--noite)}
+body{margin:0;color:var(--pedra);font:500 17px/1.6 var(--sans);
+ background:linear-gradient(180deg,var(--noite) 0,var(--noite) 900px,#14263b 1500px,var(--tinta) 55%,var(--vitral) 100%);min-height:100vh}
+a{color:inherit}
+.col{width:min(100% - 40px,720px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--chama);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* céu do topo */
+.ceu{position:relative;padding:72px 0 8px;overflow:hidden}
+.ceu::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.8;
+ background:
+ radial-gradient(1.4px 1.4px at 12% 18%,var(--pedra),transparent),radial-gradient(1px 1px at 27% 9%,var(--pedra),transparent),
+ radial-gradient(1.2px 1.2px at 46% 22%,var(--pedra),transparent),radial-gradient(1px 1px at 63% 7%,var(--pedra),transparent),
+ radial-gradient(1.6px 1.6px at 81% 16%,var(--pedra),transparent),radial-gradient(1px 1px at 92% 31%,var(--pedra),transparent),
+ radial-gradient(1px 1px at 7% 42%,var(--pedra),transparent),radial-gradient(1.2px 1.2px at 72% 38%,var(--pedra),transparent),
+ radial-gradient(1px 1px at 38% 4%,var(--pedra),transparent),radial-gradient(1px 1px at 55% 33%,var(--pedra),transparent)}
+.marca{position:relative;margin:0;font:600 clamp(64px,19vw,128px)/.9 var(--serif);letter-spacing:-.02em}
+.marca .v{color:var(--chama)}
+.desc{position:relative;margin:14px 0 0;font:italic 500 22px/1.3 var(--serif);color:var(--suave)}
+.desc a{text-decoration:none;font:500 16px var(--sans);margin-left:6px;color:var(--suave)}
+.desc a:hover{color:var(--pedra);text-decoration:underline}
+.versiculo{position:relative;margin:40px 0 0;max-width:30ch;font:italic 500 21px/1.45 var(--serif)}
+.versiculo q{quotes:"“" "”"}.versiculo q::before,.versiculo q::after{color:var(--chama)}
+.versiculo cite{display:block;margin-top:6px;font:500 15px var(--sans);font-style:normal;color:var(--suave)}
+
+/* pregação do dia */
+.hoje{margin:56px 0 0;padding-top:28px;border-top:1px solid var(--fio)}
+.quando{margin:0 0 18px;font-size:15px;color:var(--suave)}
+.quando b{color:var(--chama);font-weight:500}
+.hoje-cab{display:grid;grid-template-columns:auto 1fr;gap:0 18px;align-items:start}
+.hoje .num{font:600 clamp(72px,20vw,112px)/.8 var(--serif);color:var(--chama);font-variant-numeric:lining-nums}
+.hoje h2{margin:4px 0 6px;font:600 clamp(26px,6vw,34px)/1.15 var(--serif);text-wrap:balance}
+.quem{margin:0;color:var(--suave);font-size:16px}
+.corte{margin:22px 0 0;font:italic 500 19px/1.45 var(--serif)}
+.corte span{display:block;font:500 14px var(--sans);font-style:normal;color:var(--suave);margin-bottom:2px}
+.player{position:relative;display:block;width:100%;aspect-ratio:16/9;margin:22px 0 0;padding:0;border:0;border-radius:14px;overflow:hidden;background:#000;cursor:pointer;color:var(--pedra)}
+.player img{width:100%;height:100%;object-fit:cover;opacity:.78;display:block}
+.player .play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:var(--chama);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(240,176,74,.18)}
+.player .play::after{content:"";margin-left:6px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent var(--noite)}
+.player:hover .play{transform:scale(1.05)}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;background:var(--chama);color:var(--noite);font:700 16px var(--sans);text-decoration:none;white-space:nowrap}
+.btn:hover{background:#f5c372}
+.hoje .btn{margin-top:20px}
+.btn.leve{background:transparent;color:var(--pedra);box-shadow:inset 0 0 0 1.5px var(--fio);font-weight:500;min-height:44px;padding:0 18px;font-size:15px}
+.btn.leve:hover{box-shadow:inset 0 0 0 1.5px var(--chama)}
+.obs{margin:10px 0 0;font-size:14px;color:var(--suave)}
+
+/* lista */
+section.lista{padding:88px 0 0}
+h3.sec{margin:0 0 6px;font:600 30px/1.1 var(--serif)}
+.sec-sub{margin:0 0 22px;color:var(--suave);font-size:16px}
+.busca{width:100%;min-height:50px;padding:0 18px;border-radius:999px;border:1.5px solid var(--fio);background:rgba(15,19,24,.45);color:var(--pedra);font:500 17px var(--sans)}
+.busca::placeholder{color:var(--suave)}
+ol.pregs{list-style:none;margin:18px 0 0;padding:0}
+.p{display:grid;grid-template-columns:3.2ch 1fr;gap:4px 16px;padding:24px 0;border-top:1px solid var(--fio);scroll-margin-top:24px}
+.p .n{font:600 34px/1 var(--serif);color:var(--suave);font-variant-numeric:lining-nums}
+.p .n.vazio::before{content:",";color:var(--chama)}
+.p h4{margin:0 0 4px;font:600 21px/1.25 var(--serif);text-wrap:balance}
+.p h4 a{text-decoration:none}.p h4 a:hover{text-decoration:underline;text-decoration-color:var(--chama)}
+.p .meta{margin:0;font-size:15px;color:var(--suave)}
+.p .acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.p details{margin-top:12px;font-size:15px}
+.p summary{cursor:pointer;color:var(--suave);min-height:32px;display:inline-flex;align-items:center}
+.p summary:hover{color:var(--pedra)}
+.p details ul{margin:6px 0 0;padding-left:18px;font:italic 500 17px/1.5 var(--serif)}
+.p.alvo{background:linear-gradient(90deg,rgba(240,176,74,.10),transparent 70%);margin-inline:-14px;padding-inline:14px;border-radius:6px}
+.p.alvo .n{color:var(--chama)}
+.copia{font:500 14px var(--sans);background:none;border:0;color:var(--suave);cursor:pointer;padding:8px 4px;min-height:44px}
+.copia:hover{color:var(--pedra);text-decoration:underline}
+.grupo{margin:40px 0 0;font:italic 500 20px var(--serif);color:var(--suave)}
+.p.breve h4{color:var(--suave)}
+.p.breve .meta b{color:var(--pedra);font-weight:500}
+.vazio-busca{padding:24px 0;color:var(--suave)}
+
+/* sobre */
+section.sobre{padding:96px 0 0}
+.sobre p{margin:0 0 16px;max-width:62ch}
+.sobre .lead{font:italic 500 23px/1.45 var(--serif);color:var(--pedra)}
+.compromisso{list-style:none;margin:24px 0 0;padding:0}
+.compromisso li{padding:12px 0 12px 22px;border-top:1px solid var(--fio);position:relative}
+.compromisso li::before{content:",";position:absolute;left:2px;top:4px;font:600 26px var(--serif);color:var(--chama)}
+
+/* horizonte e sol */
+footer{position:relative;margin-top:110px;overflow:hidden}
+.horizonte{position:relative;height:150px}
+.sol{position:absolute;left:50%;bottom:-70px;width:180px;height:180px;margin-left:-90px;border-radius:50%;
+ background:radial-gradient(circle,var(--chama) 0 56%,rgba(240,176,74,.25) 57%,rgba(240,176,74,0) 72%)}
+.mar{position:relative;background:var(--tinta);border-top:1px solid rgba(240,176,74,.55);padding:104px 0 48px}
+.mar::before{content:"";position:absolute;left:50%;top:0;width:min(60%,360px);height:90px;transform:translateX(-50%);
+ background:repeating-linear-gradient(180deg,rgba(240,176,74,.35) 0 2px,transparent 2px 12px);
+ -webkit-mask:linear-gradient(180deg,#000,transparent);mask:linear-gradient(180deg,#000,transparent);opacity:.7}
+.rodape{position:relative;text-align:center}
+.rodape .marca{font-size:44px;color:var(--pedra);margin:0}
+.rodape p{margin:8px 0 0;color:var(--suave);font-size:15px}
+.redes{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:20px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.player .play{transition:transform .2s}}
+@media (min-width:760px){.ceu{padding-top:110px}.p{grid-template-columns:3.6ch 1fr}}
+</style>
+</head>
+<body>
+<header class="ceu"><div class="col">
+ <h1 class="marca">Tu<span class="v">,</span> porém</h1>
+ <p class="desc">cortes de pregação <a href="https://www.instagram.com/tuporem.cortes/" rel="noopener">@tuporem.cortes</a></p>
+ <p class="versiculo"><q>Tu, porém, permanece naquilo que aprendeste.</q><cite>2 Timóteo 3.14 (ACF)</cite></p>
+ <article class="hoje" id="hoje" aria-live="polite"></article>
+</div></header>
+
+<main>
+<section class="lista" aria-labelledby="t-todas"><div class="col">
+ <h3 class="sec" id="t-todas">Todas as pregações</h3>
+ <p class="sec-sub">Da mais recente para a mais antiga. O número é o mesmo da legenda do corte.</p>
+ <label class="sr" for="busca">Buscar por título, pregador ou corte</label>
+ <input class="busca" id="busca" type="search" placeholder="Buscar por título, pregador ou corte" autocomplete="off">
+ <ol class="pregs" id="publicadas"></ol>
+ <p class="vazio-busca" id="nada" hidden>Nenhuma pregação com esse termo. Tente o nome do pregador ou uma palavra do corte.</p>
+ <h4 class="grupo" id="t-breve">Em breve</h4>
+ <ol class="pregs" id="breve"></ol>
+</div></section>
+
+<section class="sobre" aria-labelledby="t-sobre"><div class="col">
+ <h3 class="sec" id="t-sobre">Sobre o projeto</h3>
+ <p class="lead">Cortes de pregações reformadas, com a Bíblia aberta.</p>
+ <p>Aqui você encontra trechos curtos de pregadores de igrejas reformadas, escolhidos para quem já crê e para quem nunca entrou numa igreja. Viu um corte e quer ouvir o resto? A pregação completa de cada um está nesta página.</p>
+ <ul class="compromisso">
+  <li>Cada corte é um trecho contínuo, sem tirar a frase do contexto.</li>
+  <li>Sempre com o nome do pregador e da pregação, e publicado com a autorização dele.</li>
+  <li>Versículos na NVI, salvo indicação.</li>
+ </ul>
+</div></section>
+</main>
+
+<footer>
+ <div class="horizonte" aria-hidden="true"><div class="sol"></div></div>
+ <div class="mar"><div class="rodape col">
+  <p class="marca">Tu<span class="v">,</span> porém</p>
+  <p>Um corte por dia, a pregação completa sempre aqui.</p>
+  <div class="redes">
+   <a class="btn leve" href="https://www.instagram.com/tuporem.cortes/" rel="noopener">Instagram</a>
+   <a class="btn leve" href="https://www.youtube.com/@tuporem.cortes" rel="noopener">YouTube</a>
+  </div>
+ </div></div>
+</footer>
+
+<script src="dados.js"></script>
+<script>
+(()=>{
+const MES=['jan.','fev.','mar.','abr.','maio','jun.','jul.','ago.','set.','out.','nov.','dez.'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Horário de Brasília (UTC-3). Para testar: ?agora=2027-01-15T10:00
+const q=new URLSearchParams(location.search).get('agora');
+const quando=c=>{const[a,m,d]=c.data.split('-').map(Number),[h,mi]=c.hora.split(':').map(Number);return Date.UTC(a,m-1,d,h+3,mi)};
+const agora=()=>{if(q){const[d,t='00:00']=q.split('T');return quando({data:d,hora:t})}return Date.now()};
+const fData=c=>{const[,m,d]=c.data.split('-').map(Number);return `${d} de ${MES[m-1]}`};
+const fHora=h=>h.replace(':00','h').replace(/^0/,'');
+const yt=id=>id?`https://www.youtube.com/watch?v=${id}`:CANAL;
+const quem=p=>[p.pregador,p.igreja].filter(Boolean).join(', ');
+
+function estado(){
+ const t=agora();
+ const saiu=CORTES.filter(c=>quando(c)<=t).sort((a,b)=>quando(a)-quando(b));
+ const L=PREGACOES.map(p=>{const cs=saiu.filter(c=>c.pregacao===p.id),fut=CORTES.filter(c=>c.pregacao===p.id&&quando(c)>t);
+  return {...p,ancora:'pregacao-'+p.num,cortes:cs.map(c=>c.titulo),ultimo:cs.at(-1),estreia:fut[0]}});
+ const pub=L.filter(p=>p.ultimo).sort((a,b)=>quando(b.ultimo)-quando(a.ultimo));
+ const breve=L.filter(p=>!p.ultimo).sort((a,b)=>quando(a.estreia)-quando(b.estreia));
+ const ant=ANTERIORES.map(p=>({...p,ancora:'pregacao-'+p.id}));
+ const corte=saiu.at(-1);
+ return {pub,breve,ant,corte,dia:corte?pub.find(p=>p.id===corte.pregacao):ant[0],chave:corte?corte.data+corte.hora:'ant'};
+}
+
+function linha(p,tipo){
+ const n=p.num?`<span class="n">${p.num}</span>`:`<span class="n vazio" aria-hidden="true"></span>`;
+ if(tipo==='breve')return `<li class="p breve" id="${p.ancora}">${n}<div><h4>${esc(p.titulo)}</h4><p class="meta">${esc(quem(p))}${quem(p)?'. ':''}Primeiro corte em <b>${fData(p.estreia)}</b>, às ${fHora(p.estreia.hora)}.</p></div></li>`;
+ const meta=[quem(p),p.ultimo?`Último corte em ${fData(p.ultimo)}`:''].filter(Boolean).map(x=>/\.$/.test(x)?x:x+'.').join(' ');
+ const cs=p.cortes.length?`<details><summary>${p.cortes.length} ${p.cortes.length>1?'cortes publicados':'corte publicado'}</summary><ul>${p.cortes.slice().reverse().map(c=>`<li>${esc(c)}</li>`).join('')}</ul></details>`:'';
+ return `<li class="p" id="${p.ancora}" data-busca="${esc((p.num||'')+' '+p.titulo+' '+quem(p)+' '+p.cortes.join(' ')).toLowerCase()}">${n}<div>
+ <h4><a href="${yt(p.youtube)}" rel="noopener">${esc(p.titulo)}</a></h4>${meta?`<p class="meta">${esc(meta)}</p>`:''}
+ <div class="acoes"><a class="btn leve" href="${yt(p.youtube)}" rel="noopener">${p.youtube?'Ver a pregação completa':'Ver no canal do YouTube'}</a><button class="copia" type="button" data-link="${p.ancora}">Copiar link</button></div>${cs}</div></li>`;
+}
+
+function hoje(E){
+ const p=E.dia,c=E.corte;if(!p)return '';
+ const label=c?`<p class="quando"><b>Pregação de hoje.</b> O corte saiu ${fData(c)===fData({data:new Date(agora()-3*3600e3).toISOString().slice(0,10)})?'hoje':'em '+fData(c)}, às ${fHora(c.hora)}.</p>`:`<p class="quando"><b>Pregação em destaque.</b> Os cortes diários começam em 26 de dez.</p>`;
+ const media=p.youtube?`<button class="player" type="button" data-yt="${p.youtube}" aria-label="Tocar a pregação ${esc(p.titulo)}"><img src="https://i.ytimg.com/vi/${p.youtube}/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span></button>`:'';
+ return `${label}<div class="hoje-cab">${p.num?`<span class="num">${p.num}</span>`:''}<div><h2>${esc(p.titulo)}</h2><p class="quem">${esc(quem(p))}</p></div></div>
+ ${c?`<p class="corte"><span>Corte de hoje</span>${esc(c.titulo)}</p>`:''}${media}
+ <a class="btn" href="${yt(p.youtube)}" rel="noopener">${p.youtube?'Ver a pregação completa':'Ver no canal do YouTube'}</a>
+ ${p.youtube?'':'<p class="obs">Esta pregação ainda não tem link próprio. Por enquanto, ela está no nosso canal.</p>'}`;
+}
+
+let chave='';
+function render(){
+ const E=estado();if(E.chave===chave)return;chave=E.chave;
+ document.getElementById('hoje').innerHTML=hoje(E);
+ document.getElementById('publicadas').innerHTML=E.pub.map(p=>linha(p)).join('')+E.ant.map(p=>linha(p)).join('');
+ document.getElementById('breve').innerHTML=E.breve.map(p=>linha(p,'breve')).join('');
+ document.getElementById('t-breve').hidden=!E.breve.length;
+ filtra();marca();
+}
+function filtra(){
+ const t=document.getElementById('busca').value.trim().toLowerCase();let vis=0;
+ document.querySelectorAll('#publicadas .p').forEach(li=>{const ok=!t||li.dataset.busca.includes(t);li.hidden=!ok;vis+=ok});
+ document.getElementById('nada').hidden=vis>0;
+}
+function marca(){
+ document.querySelectorAll('.p.alvo').forEach(x=>x.classList.remove('alvo'));
+ const id=decodeURIComponent(location.hash.slice(1));const el=id&&document.getElementById(id);
+ if(el&&el.classList.contains('p')){el.classList.add('alvo');el.scrollIntoView({block:'start'})}
+}
+document.getElementById('busca').addEventListener('input',filtra);
+window.addEventListener('hashchange',marca);
+document.addEventListener('click',async e=>{
+ const pl=e.target.closest('.player[data-yt]');
+ if(pl){const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${pl.dataset.yt}?autoplay=1&rel=0`;f.title='Pregação completa';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;const d=document.createElement('div');d.className='player';d.append(f);pl.replaceWith(d);f.focus();return}
+ const cp=e.target.closest('.copia');
+ if(cp){const url=location.origin+location.pathname+'#'+cp.dataset.link;try{await navigator.clipboard.writeText(url);cp.textContent='Link copiado'}catch(_){location.hash=cp.dataset.link;cp.textContent='Copie o endereço do navegador'}setTimeout(()=>cp.textContent='Copiar link',2000)}
+});
+render();setInterval(render,60000);
+})();
+</script>
+</body>
+</html>
